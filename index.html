@@ -31,12 +31,16 @@
 <!-- PALETTE -->
 <section id="v-palette" data-view="palette">
   <h1>Turn a photo into a paint palette</h1>
-  <p class="lede">Add a reference photo and TableSet finds the 3 or 4 colours that dominate it, then matches each one to a real pot from your favourite brand.</p>
+  <p class="lede">Add a reference photo and TableSet finds the 3 or 4 colours that dominate it, then matches each one to a real pot from your favourite brand. Your photo never leaves your device.</p>
   <div class="grid">
     <div>
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a photo">
         <input type="file" id="file" accept="image/*" hidden>
         <div class="hint"><div class="dabs"><i style="background:var(--red)"></i><i style="background:var(--teal)"></i><i style="background:var(--yel)"></i></div><b>Add a photo</b><span>Tap to choose or take one, or drop an image here</span></div>
+      </div>
+      <div class="privacy" role="note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+        <div><b>Private by design</b>Your photo is analysed right here in your browser. It is never uploaded, and nothing is sent to or stored on a server. All data stays on your device.</div>
       </div>
       <div class="stage" id="stage" hidden>
         <img id="img" alt="Your reference photo" draggable="false">
