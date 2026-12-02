@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableSet · photo to paint palette</title>
+<meta name="description" content="Turn any reference photo into a 3 or 4 colour miniature paint palette, matched to Citadel, Army Painter or Vallejo paints. Free, and your photos never leave your device.">
+<meta name="theme-color" content="#18191b">
+<meta property="og:title" content="TableSet · photo to paint palette">
+<meta property="og:description" content="Turn any reference photo into a miniature paint palette matched to real pots.">
+<meta property="og:image" content="https://brwnx.github.io/tableset/icons/icon-512.png">
+<meta property="og:url" content="https://brwnx.github.io/tableset/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#palette"><img src="icons/icon-192.png" alt="">TableSet</a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#palette" data-tab="palette">Palette</a>
+    <a href="#codes" data-tab="codes">Paint codes</a>
+    <a href="#about" data-tab="about">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<!-- PALETTE -->
+<section id="v-palette" data-view="palette">
+  <h1>Turn a photo into a paint palette</h1>
+  <p class="lede">Add a reference photo and TableSet finds the 3 or 4 colours that dominate it, then matches each one to a real pot from your favourite brand.</p>
+  <div class="grid">
+    <div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a photo">
+        <input type="file" id="file" accept="image/*" hidden>
+        <div class="hint"><div class="dabs"><i style="background:var(--red)"></i><i style="background:var(--teal)"></i><i style="background:var(--yel)"></i></div><b>Add a photo</b><span>Tap to choose or take one, or drop an image here</span></div>
+      </div>
+      <div class="stage" id="stage" hidden>
+        <img id="img" alt="Your reference photo" draggable="false">
+        <div id="marks"></div>
+        <div class="sel" id="sel" hidden></div>
+        <div class="busy" id="busy" hidden><span>Finding colours…</span></div>
+      </div>
+      <div class="tools" id="tools" hidden>
+        <button id="newPhoto">New photo</button>
+        <button id="resetArea" hidden>Use whole photo</button>
+      </div>
+      <p class="tip" id="tip" hidden>Drag across the photo to focus on one area, like the model instead of the background. Tap a spot to swap in that exact colour.</p>
+      <div class="samples" id="samples">
+        <p>No photo handy? Try one of these:</p>
+        <div>
+          <button data-s="desert" aria-label="Desert dusk sample"><img src="samples/desert-thumb.jpg" alt=""></button>
+          <button data-s="forest" aria-label="Pine forest sample"><img src="samples/forest-thumb.jpg" alt=""></button>
+          <button data-s="ice" aria-label="Frozen coast sample"><img src="samples/ice-thumb.jpg" alt=""></button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Paint brand" id="brands">
+          <button data-b="Citadel">Citadel</button><button data-b="Army Painter">Army Painter</button><button data-b="Vallejo">Vallejo</button>
+        </div>
+        <label class="check"><input type="checkbox" id="opq" checked>Regular paints only</label>
+      </div>
+      <div class="strip" id="strip" hidden></div>
+      <div class="pal" id="pal"><div class="empty" id="status">Loading paints…</div></div>
+      <div class="actions" id="actions" hidden>
+        <button class="primary" id="saveImg">Save palette image</button>
+        <button id="shareLink">Share link</button>
+        <button id="copyList">Copy shopping list</button>
+      </div>
+      <p class="small">ΔE is colour distance: under 5 is close, over 12 means the brand has nothing near it. Screen colours vary, so check a real pot before you commit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CODES -->
+<section id="v-codes" data-view="codes" hidden>
+  <h1>Paint hex codes</h1>
+  <p class="lede">Every Citadel, Army Painter and Vallejo paint in TableSet. Search by name, code or hex, and tap a paint for its closest match in the other brands.</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, code or #hex" aria-label="Search paints">
+    <div class="seg" role="group" aria-label="Brand" id="cbrands">
+      <button data-b="" aria-pressed="true">All</button><button data-b="Citadel" aria-pressed="false">Citadel</button><button data-b="Army Painter" aria-pressed="false">Army Painter</button><button data-b="Vallejo" aria-pressed="false">Vallejo</button>
+    </div>
+    <select id="rng" aria-label="Range"><option value="">All ranges</option></select>
+    <select id="sort" aria-label="Sort"><option value="name">Sort by name</option><option value="hue">Sort by colour</option><option value="light">Sort by lightness</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="rack" id="rack"></div>
+  <button class="more" id="more" hidden>Show more</button>
+</section>
+
+<!-- ABOUT -->
+<section id="v-about" data-view="about" hidden class="prose">
+  <h1>About TableSet</h1>
+  <p class="lede">A free tool for miniature painters who want a colour scheme that works before the first coat goes on.</p>
+  <div class="steps">
+    <div><b>1. Add a photo</b>Anything that inspires you: a landscape, a film still, a painted model you love.</div>
+    <div><b>2. TableSet reads it</b>It groups similar pixels, merges shades that look alike and keeps the 3 or 4 colours that cover the most of the photo.</div>
+    <div><b>3. Matched to pots</b>Each colour is matched to the nearest paint in your chosen brand, with close alternatives one tap away.</div>
+  </div>
+  <h2>Your photos stay with you</h2>
+  <p>Everything happens in your browser. Photos are never uploaded, stored or seen by anyone else. Only your last chosen brand is remembered on your device.</p>
+  <h2>How accurate is it?</h2>
+  <p>Paint colours come from manufacturer swatches measured on screen, and every screen and photo shows colour a little differently. Treat the matches as a strong starting point and check them against a real pot.</p>
+  <h2>Credits</h2>
+  <p>Made by <a href="https://github.com/brwnx">Mikkel Bruun</a>. If TableSet saves you a trip to the hobby shop, you can <a href="https://buymeacoffee.com/brwnx">buy me a coffee</a>.</p>
+  <p>Paint colour data from <a href="https://github.com/Arcturus5404/miniature-paints">miniature-paints</a> by the Miniature Painter Pro team, MIT licence. Source code on <a href="https://github.com/brwnx/tableset">GitHub</a>.</p>
+  <p class="note">TableSet is an independent fan project and is not affiliated with, endorsed or sponsored by Games Workshop, The Army Painter or Acrylicos Vallejo. Citadel is a trademark of Games Workshop Limited. All other paint names and trademarks belong to their respective owners and are used only to identify the paints.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Made by <a href="https://github.com/brwnx">Mikkel Bruun</a> · <a href="#about">About</a> · Not affiliated with any paint brand</span>
+  <a class="btn coffee" href="https://buymeacoffee.com/brwnx" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dn"><div class="big" id="dbig"><span id="dhex"></span></div><div class="dbody">
+  <h3 id="dn"></h3><div class="small" id="dsub" style="margin-top:4px"></div>
+  <div class="row"><button id="cpHex">Copy hex</button><button id="cpRgb">Copy RGB</button><button id="dClose">Close</button></div>
+  <div id="dmatch"></div>
+</div></dialog>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
