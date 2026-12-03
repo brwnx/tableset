@@ -6,6 +6,10 @@
 <title>TableSet · photo to paint palette</title>
 <meta name="description" content="Turn any reference photo into a 3 or 4 colour miniature paint palette, matched to Citadel, Army Painter or Vallejo paints. Free, and your photos never leave your device.">
 <meta name="theme-color" content="#18191b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TableSet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="TableSet · photo to paint palette">
 <meta property="og:description" content="Turn any reference photo into a miniature paint palette matched to real pots.">
 <meta property="og:image" content="https://brwnx.github.io/tableset/icons/icon-512.png">
@@ -20,6 +24,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#palette"><img src="icons/icon-192.png" alt="">TableSet</a>
+  <button class="install" id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Install app</button>
   <nav class="tabs" aria-label="Sections">
     <a href="#palette" data-tab="palette">Palette</a>
     <a href="#codes" data-tab="codes">Paint codes</a>
@@ -76,6 +81,12 @@
         <button id="shareLink">Share link</button>
         <button id="copyList">Copy shopping list</button>
       </div>
+      <div class="installCard" id="installCard" hidden>
+        <img src="icons/icon-192.png" alt="">
+        <div><b>Keep TableSet on your home screen</b>Open it like an app, full screen, and use it offline.</div>
+        <button class="primary" id="installCardBtn">Install</button>
+        <button class="x" id="installCardX" aria-label="Dismiss">×</button>
+      </div>
       <p class="small">ΔE is colour distance: under 5 is close, over 12 means the brand has nothing near it. Screen colours vary, so check a real pot before you commit.</p>
     </div>
   </div>
@@ -109,6 +120,8 @@
   </div>
   <h2>Your photos stay with you</h2>
   <p>Everything happens in your browser. Photos are never uploaded, stored or seen by anyone else. Only your last chosen brand is remembered on your device.</p>
+  <h2>Install it like an app</h2>
+  <p>TableSet can live on your home screen or desktop, open full screen and work offline. <button class="linkish" id="installAbout">Show me how</button></p>
   <h2>How accurate is it?</h2>
   <p>Paint colours come from manufacturer swatches measured on screen, and every screen and photo shows colour a little differently. Treat the matches as a strong starting point and check them against a real pot.</p>
   <h2>Credits</h2>
@@ -127,6 +140,13 @@
   <h3 id="dn"></h3><div class="small" id="dsub" style="margin-top:4px"></div>
   <div class="row"><button id="cpHex">Copy hex</button><button id="cpRgb">Copy RGB</button><button id="dClose">Close</button></div>
   <div id="dmatch"></div>
+</div></dialog>
+<dialog id="instDlg" aria-labelledby="instTitle"><div class="dbody inst">
+  <img src="icons/icon-192.png" alt="" class="instIcon">
+  <h3 id="instTitle">Add TableSet to your home screen</h3>
+  <ol id="instSteps"></ol>
+  <p class="small" id="instNote"></p>
+  <div class="row"><button class="primary" id="instClose">Got it</button></div>
 </div></dialog>
 <div class="toast" id="toast" hidden role="status"></div>
 <script src="app.js"></script>

@@ -222,6 +222,7 @@ function renderPalette() {
   $('#marks').innerHTML = src && cols[0].x !== undefined ? cols.map((c, i) => `<div class="mk" data-i="${i}" style="background:${rgbHex(c.rgb)};color:${inkOn(c.lab[0])}">${i + 1}</div>`).join('') : '';
   placeMarks();
   $('#actions').hidden = false;
+  if (typeof updateInstallUI === 'function') updateInstallUI();
 }
 function placeMarks() {
   if (!src) return; const bx = imgBox();
@@ -340,6 +341,58 @@ $$('#cbrands button').forEach(b => b.addEventListener('click', () => {
   cBrand = b.dataset.b; $$('#cbrands button').forEach(x => x.setAttribute('aria-pressed', x === b));
   shown = 120; codeRanges(); renderCodes();
 }));
+
+
+/* ---------- install / add to home screen ---------- */
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|OPR/.test(ua);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let installEvt = null;
+const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const PLUS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+function canInstall() { return !isStandalone() && (installEvt || isIOS || isMacSafari); }
+function updateInstallUI() {
+  const ok = canInstall();
+  $('#installBtn').hidden = !ok;
+  $('#installCard').hidden = !(ok && cols.length && store.get('installCardDismissed', '') !== '1');
+}
+async function doInstall() {
+  if (installEvt) {
+    installEvt.prompt();
+    const r = await installEvt.userChoice.catch(() => null);
+    installEvt = null; updateInstallUI();
+    if (r && r.outcome === 'accepted') toast('TableSet is installed');
+    return;
+  }
+  showInstallHelp();
+}
+function showInstallHelp() {
+  let steps, note = '';
+  if (isIOS) {
+    steps = [`Tap the Share button ${SHARE_ICON} in the browser toolbar (at the bottom in Safari, or in the address bar on iPad).`,
+             `Scroll down and tap <b>Add to Home Screen</b> ${PLUS_ICON}.`,
+             'Tap <b>Add</b>. TableSet now opens from your home screen like an app.'];
+    note = 'On iPhone and iPad this works in Safari, and in Chrome or Edge on iOS 16.4 or later.';
+  } else if (isMacSafari) {
+    steps = ['In the menu bar, open <b>File</b>.', 'Choose <b>Add to Dock</b>.', 'Click <b>Add</b>. TableSet now opens from your Dock like an app.'];
+  } else {
+    steps = ['Open the browser menu (the ⋮ or … button).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm, and TableSet opens like an app from now on.'];
+    note = 'If you don\'t see the option, try Chrome, Edge or Samsung Internet. Firefox on desktop does not support installing web apps.';
+  }
+  $('#instSteps').innerHTML = steps.map(s => `<li>${s}</li>`).join('');
+  $('#instNote').textContent = note;
+  $('#instDlg').showModal();
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; updateInstallUI(); });
+window.addEventListener('appinstalled', () => { installEvt = null; updateInstallUI(); toast('TableSet is installed'); });
+$('#installBtn').addEventListener('click', doInstall);
+$('#installCardBtn').addEventListener('click', doInstall);
+$('#installAbout').addEventListener('click', () => installEvt ? doInstall() : (isStandalone() ? toast('TableSet is already installed') : showInstallHelp()));
+$('#installCardX').addEventListener('click', () => { store.set('installCardDismissed', '1'); updateInstallUI(); });
+$('#instClose').addEventListener('click', () => $('#instDlg').close());
+$('#instDlg').addEventListener('click', e => { if (e.target === $('#instDlg')) $('#instDlg').close(); });
+updateInstallUI();
 
 /* ---------- start ---------- */
 $$('#brands button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === brand));

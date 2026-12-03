@@ -1,6 +1,6 @@
 // TableSet service worker: caches the app so it works offline.
 // Bump VERSION whenever you change any file listed below.
-const VERSION = 'tableset-v2';
+const VERSION = 'tableset-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'data/paints.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png',

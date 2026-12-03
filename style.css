@@ -110,3 +110,20 @@ footer a{font-weight:600}
 .coffee{background:#ffdd00;color:#111;border-color:#e6c700}
 @media(max-width:600px){header.top .wrap{gap:8px;padding-block:6px}nav.tabs{margin-left:0;width:100%}nav.tabs a{flex:1;justify-content:center;padding:8px}.rack{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.sw{height:52px}.card{grid-template-columns:72px minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.chip{transition:transform .15s,box-shadow .15s}.chip:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.12)}}
+
+/* install */
+.install{margin-left:auto;gap:6px;padding:0 12px;min-height:40px;font-size:15px}
+.install svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.install:not([hidden])+nav.tabs{margin-left:0}
+.installCard{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;margin-top:16px;padding:12px 12px 12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:14px;line-height:1.4}
+.installCard img{width:44px;height:44px}
+.installCard b{display:block;font-size:15px}
+.installCard .x{min-height:36px;width:36px;padding:0;border:0;background:transparent;font-size:22px;color:var(--mute)}
+@media(max-width:600px){.installCard{grid-template-columns:44px minmax(0,1fr) auto}.installCard .x{grid-row:1;grid-column:3}.installCard .primary{grid-column:1/-1}}
+.linkish{display:inline;min-height:0;padding:0;border:0;background:none;text-decoration:underline;font-weight:600;color:inherit}
+.inst{text-align:left}
+.instIcon{width:56px;height:56px;display:block;margin-bottom:10px}
+.inst ol{padding-left:22px;margin:12px 0}
+.inst li{margin:8px 0}
+.inst li svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:0 2px}
+@media(max-width:600px){header.top .wrap{flex-wrap:wrap}.install{min-height:38px}}
